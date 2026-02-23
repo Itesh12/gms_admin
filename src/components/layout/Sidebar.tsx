@@ -16,6 +16,7 @@ import {
     MessageSquare,
     Bell,
 } from 'lucide-react';
+import { useAuth } from '@/context/AuthContext';
 
 function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs));
@@ -41,6 +42,7 @@ const menuItems = [
 
 export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
     const pathname = usePathname();
+    const { logout } = useAuth();
 
     return (
         <>
@@ -109,7 +111,10 @@ export default function Sidebar({ isOpen, setIsOpen }: SidebarProps) {
                 </nav>
 
                 <div className="p-4 mt-auto">
-                    <button className="flex items-center gap-3 w-full px-4 py-3 rounded-2xl text-slate-400 hover:bg-rose-500/10 hover:text-rose-400 border border-transparent hover:border-rose-500/20 transition-all duration-300 font-medium text-sm group">
+                    <button
+                        onClick={logout}
+                        className="flex items-center gap-3 w-full px-4 py-3 rounded-2xl text-slate-400 hover:bg-rose-500/10 hover:text-rose-400 border border-transparent hover:border-rose-500/20 transition-all duration-300 font-medium text-sm group"
+                    >
                         <LogOut size={18} className="group-hover:scale-110 transition-transform" />
                         Sign Out
                     </button>
