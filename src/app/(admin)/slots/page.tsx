@@ -13,6 +13,25 @@ import { motion } from 'framer-motion';
 import { useSearchParams } from 'next/navigation';
 import { Suspense } from 'react';
 
+const formatTime = (time: string | Date | any) => {
+    if (!time) return '';
+    try {
+        const date = typeof time === 'string' ? new Date(time) : time;
+        if (isNaN(date.getTime())) {
+            // Check if it's already HH:mm format
+            if (typeof time === 'string' && /^\d{2}:\d{2}$/.test(time)) return time;
+            return time.toString();
+        }
+        return date.toLocaleTimeString('en-US', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        });
+    } catch (e) {
+        return time.toString();
+    }
+};
+
 function SlotsManager() {
     const searchParams = useSearchParams();
     const initialGroundId = searchParams?.get('groundId') || '1';
@@ -179,7 +198,7 @@ function SlotsManager() {
                                             "font-black text-2xl tracking-tighter mb-1",
                                             slot.isBooked ? "text-amber-500/50" : "text-white"
                                         )}>
-                                            {slot.startTime}
+                                            {formatTime(slot.startTime)}
                                         </p>
                                         <p className={cn(
                                             "text-[9px] font-black uppercase tracking-[0.2em] mb-4",
