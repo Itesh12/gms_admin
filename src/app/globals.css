@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #effdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+  --color-brand-900: #064e3b;
+
+  --color-glass-surface: rgba(255, 255, 255, 0.02);
+  --color-glass-border: rgba(255, 255, 255, 0.05);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-elite: 0px 4px 24px -8px rgba(0, 0, 0, 0.75), 0px 0px 1px 0px rgba(255, 255, 255, 0.1);
+  --shadow-bento: 0px 8px 32px -4px rgba(0, 0, 0, 0.6), 0px 0px 0px 1px rgba(255, 255, 255, 0.05);
+  --shadow-glow: 0 0 20px -5px rgba(16, 185, 129, 0.3);
+}
+
+@layer base {
+  :root {
+    --background: #060606;
+    --foreground: #f0f0f0;
+  }
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.04), transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.03), transparent 50%),
+    radial-gradient(circle at 50% 100%, rgba(79, 70, 229, 0.03), transparent 50%);
+  background-attachment: fixed;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  letter-spacing: -0.03em;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Glass & Border Utilities */
+.glass-panel {
+  @apply bg-[#0C0C0C]/80 border border-white/[0.06] backdrop-blur-2xl shadow-[var(--shadow-bento)];
+}
+
+.glass-pill {
+  @apply bg-white/5 border border-white/10 backdrop-blur-md shadow-[var(--shadow-elite)];
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-b from-white to-white/50;
+}
